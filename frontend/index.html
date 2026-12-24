@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Dev Forge Nex</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">A</span>
+            <span>Dev Forge Nex</span>
+        </a>
+        <span id="header-status" class="status">Secure workspace</span>
+    </header>
+
+    <main class="container">
+
+        <!-- LOGIN / REGISTRATION -->
+        <section id="auth-screen" class="auth-screen hidden">
+            <div class="auth-intro">
+                <p class="eyebrow">YOUR DATA WORKSPACE</p>
+                <h1>Make your data<br><span>make sense.</span></h1>
+                <p class="subtitle">
+                    Sign in to access your analysis workspace and tools.
+                </p>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button id="login-tab" class="auth-tab active" type="button">Log in</button>
+                    <button id="register-tab" class="auth-tab" type="button">Create account</button>
+                </div>
+
+                <h2 id="auth-title">Welcome back</h2>
+                <p id="auth-description" class="muted">
+                    Enter your details to continue.
+                </p>
+
+                <form id="auth-form">
+                    <label for="username">Username</label>
+                    <input id="username" name="username"
+                           minlength="3" maxlength="40"
+                           autocomplete="username" required>
+
+                    <label for="password">Password</label>
+                    <input id="password" name="password"
+                           type="password" minlength="8"
+                           maxlength="128"
+                           autocomplete="current-password" required>
+
+                    <p id="auth-message" class="message" role="status"></p>
+                    <button id="auth-submit" class="analyse-button" type="submit">
+                        Log in
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- DEV FORGE NEX DASHBOARD -->
+        <section id="dashboard-screen" class="hidden">
+            <div class="nex-dashboard">
+                <aside class="nex-sidebar">
+                    <a class="nex-brand" href="#" aria-label="Dev Forge Nex home">
+                        <span class="nex-brand-mark">N</span>
+                        <span>DEV FORGE <strong>NEX</strong></span>
+                    </a>
+
+                    <p class="nex-sidebar-label">WORKSPACE</p>
+
+                    <nav class="nex-navigation" aria-label="Workspace navigation">
+                        <button id="open-analyser" class="nex-nav-button nex-nav-primary">
+                            <span class="nex-nav-icon">+</span>
+                            <span>New Project</span>
+                        </button>
+                        <button id="account-settings-button" class="nex-nav-button">
+                            <span class="nex-nav-icon">♙</span>
+                            <span>Account Settings</span>
+                        </button>
+                        <button id="collaborate-button" class="nex-nav-button">
+                            <span class="nex-nav-icon">♧</span>
+                            <span>Collaborate</span>
+                        </button>
+                    </nav>
+
+                    <div class="nex-sidebar-bottom">
+                        <div class="nex-user">
+                            <span class="nex-avatar" id="nex-avatar">U</span>
+                            <span class="nex-user-details">
+                                <strong id="nex-sidebar-username">User</strong>
+                                <small>Personal workspace</small>
+                            </span>
+                        </div>
+                        <button id="dashboard-logout" class="nex-logout-button">
+                            Log out
+                        </button>
+                    </div>
+                </aside>
+
+                <main class="nex-main">
+                    <header class="nex-topbar">
+                        <div>
+                            <span class="nex-overline">DEV FORGE NEX / WORKSPACE</span>
+                            <p>Your personal creation space</p>
+                        </div>
+                        <span class="nex-status">
+                            <span></span> Workspace active
+                        </span>
+                    </header>
+
+                    <section class="nex-welcome">
+                        <p class="nex-overline">YOUR WORKSPACE</p>
+                        <h1>Welcome back, <span id="dashboard-username">User</span>.</h1>
+                        <p>What would you like to create or analyse today?</p>
+                    </section>
+
+                    <section class="nex-section">
+                        <div class="nex-section-heading">
+                            <div>
+                                <h2>Start something new</h2>
+                                <p>Choose a workspace action to get started.</p>
+                            </div>
+                        </div>
+
+                        <div class="nex-project-grid">
+                            <button class="nex-project-card nex-project-featured"
+                                    id="dashboard-new-project">
+                                <span class="nex-card-icon">+</span>
+                                <strong>New Project</strong>
+                                <span>Upload a file and start a new analysis.</span>
+                                <span class="nex-card-action">Create project →</span>
+                            </button>
+
+                            <button class="nex-project-card" id="dashboard-account-card">
+                                <span class="nex-card-icon">♙</span>
+                                <strong>Account Settings</strong>
+                                <span>View your account and security information.</span>
+                                <span class="nex-card-action">Manage account →</span>
+                            </button>
+
+                            <button class="nex-project-card" id="dashboard-collaborate-card">
+                                <span class="nex-card-icon">♧</span>
+                                <strong>Collaborate</strong>
+                                <span>Explore ways to work with other people.</span>
+                                <span class="nex-card-action">Explore collaboration →</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="nex-recent">
+                        <div>
+                            <h2>Recent projects</h2>
+                            <p>Your workspace is ready for its first saved project.</p>
+                        </div>
+                        <span class="nex-empty-icon">▤</span>
+                        <p class="nex-empty-note">
+                            Saved project history is coming in a future update.
+                        </p>
+                    </section>
+                </main>
+            </div>
+
+            <dialog id="account-settings-dialog" class="nex-dialog">
+                <div class="nex-dialog-heading">
+                    <div>
+                        <span class="nex-overline">YOUR ACCOUNT</span>
+                        <h2>Account Settings</h2>
+                    </div>
+                    <button type="button" class="nex-dialog-close"
+                            data-close-dialog="account-settings-dialog"
+                            aria-label="Close">×</button>
+                </div>
+                <div class="nex-account-detail">
+                    <span>Username</span>
+                    <strong id="settings-username">User</strong>
+                </div>
+                <div class="nex-account-detail">
+                    <span>Account security</span>
+                    <strong>Protected by your login session</strong>
+                </div>
+                <p class="nex-dialog-note">
+                    Account editing, password changes and recovery will be added
+                    in a future account-management update.
+                </p>
+            </dialog>
+
+            <dialog id="collaborate-dialog" class="nex-dialog">
+                <div class="nex-dialog-heading">
+                    <div>
+                        <span class="nex-overline">WORK TOGETHER</span>
+                        <h2>Collaborate</h2>
+                    </div>
+                    <button type="button" class="nex-dialog-close"
+                            data-close-dialog="collaborate-dialog"
+                            aria-label="Close">×</button>
+                </div>
+                <div class="nex-collaborate-icon">♧</div>
+                <h3>Build together.</h3>
+                <p class="nex-dialog-note">
+                    Team invitations, shared projects and collaboration tools
+                    are planned for a future update. They are not available yet.
+                </p>
+            </dialog>
+        </section>
+
+        <!-- ANALYSER -->
+        <section id="analyser-screen" class="hidden">
+            <div class="analyser-heading">
+                <button id="back-dashboard" class="secondary-button" type="button">
+                    ← Dashboard
+                </button>
+                <button id="analyser-logout" class="secondary-button" type="button">
+                    Log out
+                </button>
+            </div>
+
+            <section class="hero">
+                <p class="eyebrow">DATA • DOCUMENTS • CODE</p>
+                <h1>Understand your files.<br><span>Discover more.</span></h1>
+                <p class="subtitle">
+                    Upload a file to analyse its contents, identify patterns
+                    and uncover potential problems.
+                </p>
+            </section>
+
+            <section class="workspace">
+                <div class="section-heading">
+                    <div>
+                        <h2>Upload a file</h2>
+                        <p>Choose a file or drag it into the upload area.</p>
+                    </div>
+                    <span class="file-limit">Maximum 100 MB</span>
+                </div>
+
+                <div id="drop-zone" class="drop-zone" tabindex="0">
+                    <div class="upload-icon">↑</div>
+                    <h3>Drop your file here</h3>
+                    <p>or browse files on your device</p>
+                    <button id="browse-button" class="primary-button" type="button">
+                        Browse files
+                    </button>
+                    <input id="file-input" type="file"
+                           accept=".csv,.xlsx,.json,.txt" hidden>
+                    <p class="supported">
+                        Supported formats: CSV, XLSX, JSON and TXT
+                    </p>
+                </div>
+
+                <div id="selected-file" class="selected-file hidden">
+                    <div class="file-symbol">FILE</div>
+                    <div class="file-information">
+                        <strong id="file-name"></strong>
+                        <span id="file-size"></span>
+                    </div>
+                    <button id="remove-file" class="remove-button" type="button">
+                        Remove
+                    </button>
+                </div>
+
+                <button id="analyse-button" class="analyse-button" disabled>
+                    Analyse file
+                </button>
+                <p id="message" class="message" role="status"></p>
+            </section>
+
+            <section id="results-section" class="results hidden">
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow">ANALYSIS COMPLETE</p>
+                        <h2>Analysis results</h2>
+                    </div>
+                    <button id="download-results" class="secondary-button" type="button">
+                        Export results
+                    </button>
+                </div>
+                <div id="results-content"></div>
+            </section>
+        </section>
+
+        <footer>
+            <p>Dev Forge Nex · Development version</p>
+        </footer>
+    </main>
+
+    <script src="/assets/app.js"></script>
+    <script src="/assets/projects.js"></script>
+</body>
+</html>
